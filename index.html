@@ -1,0 +1,723 @@
+﻿<!DOCTYPE html>
+<html lang="en-US" itemscope itemtype="http://schema.org/WebPage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="referrer" content="origin">
+<link rel="icon" href="https://www.gstatic.com/images/branding/productlogos/sites_2026/v3/ico/sites_2026_16dp.ico">
+<meta property="og:title" content="PIP CIRCLE">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sites.google.com/view/tradinghubbest/home">
+<meta property="og:description" content="XAUUSD Smart Money Concepts Course - Day 1 to Day 5 trading strategies.">
+<title>PIP CIRCLE</title>
+<link href="https://fonts.googleapis.com/css?family=Lato%3A300%2C300italic%2C400%2C400italic%2C700%2C700italic&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Caveat%3Ai%2Cbi%2C700%2C400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: Lato, sans-serif;
+    color: rgba(33,33,33,1);
+    background-color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: rgba(0,101,128,1); }
+
+  /* ============ TOP NAVIGATION ============ */
+  .app-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 16px;
+    background-color: rgba(30,108,147,1);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,.2);
+  }
+  .app-bar .brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #fff;
+    min-width: 0;
+  }
+  .app-bar .brand img {
+    max-height: 56px;
+    max-width: 225px;
+    padding: 8px 4px 8px 12px;
+    vertical-align: middle;
+  }
+  .app-bar .brand .name {
+    font-family: Lato, sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 16px 12px;
+  }
+  .app-bar .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 0 8px;
+    height: 36px;
+  }
+  .search-box svg { fill: #fff; flex-shrink: 0; }
+  .search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: Lato, sans-serif;
+    font-size: 14px;
+    padding: 0 8px;
+    width: 180px;
+  }
+  .search-box input::placeholder { color: rgba(255,255,255,0.87); }
+  .search-box .clear {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+  }
+  .search-box .clear.visible { display: block; }
+  .icon-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-btn:hover { background-color: rgba(255,255,255,0.12); }
+  .icon-btn svg { fill: #fff; }
+  .scrim {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s, visibility .3s;
+    z-index: 200;
+  }
+  .scrim.show { opacity: 1; visibility: visible; }
+  .drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    max-width: 85vw;
+    background: #fff;
+    z-index: 300;
+    transform: translateX(-100%);
+    transition: transform .3s cubic-bezier(.4,0,.2,1);
+    box-shadow: 4px 0 12px rgba(0,0,0,.25);
+    overflow-y: auto;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer .drawer-head {
+    background-color: rgba(30,108,147,1);
+    color: #fff;
+    padding: 24px 20px 16px;
+    display: flex;
+    align-items: center;
+  }
+  .drawer .drawer-head img { max-height: 48px; margin-right: 12px; }
+  .drawer .drawer-head .name { font-size: 18px; font-weight: 300; }
+  .drawer .drawer-search {
+    display: flex;
+    align-items: center;
+    margin: 16px;
+    border-bottom: 1px solid #ccc;
+  }
+  .drawer .drawer-search input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-family: Lato, sans-serif;
+    font-size: 14px;
+    padding: 8px;
+    color: #212121;
+  }
+  .drawer .drawer-search svg { fill: #666; }
+  .drawer .drawer-section { padding: 8px 16px 16px; }
+  .drawer .drawer-section h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #5f6368;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin: 0 0 8px;
+  }
+  .drawer .drawer-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 8px;
+    border-radius: 4px;
+    color: #212121;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .drawer .drawer-item:hover { background: #f1f3f4; }
+  .drawer .drawer-item svg { fill: #5f6368; }
+
+  /* ============ HERO BANNER ============ */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    padding: 60px 0;
+    background-image: url('hero.jpeg');
+    background-size: cover;
+    background-position: center center;
+    display: table;
+    table-layout: fixed;
+  }
+  .hero .hero-inner {
+    display: table-cell;
+    vertical-align: middle;
+    padding: 0 48px;
+  }
+  .hero h1 {
+    color: #4a86e8;
+    font-family: Caveat, Arial;
+    font-style: italic;
+    font-weight: 700;
+    text-decoration: underline;
+    font-size: 64pt;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin: 40px 0 0;
+    text-align: left;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  @media only screen and (max-width: 479px) {
+    .hero { height: 250px; padding: 30px 0; }
+    .hero .hero-inner { padding: 0 24px; }
+    .hero h1 { font-size: 40pt; }
+  }
+  @media only screen and (min-width: 480px) and (max-width: 767px) {
+    .hero { height: 280px; padding: 40px 0; }
+    .hero h1 { font-size: 53pt; }
+  }
+
+  /* ============ SECTIONS ============ */
+  section {
+    position: relative;
+    width: 100%;
+    display: table;
+    table-layout: fixed;
+  }
+  section.dark { background-color: rgba(30,108,147,1); }
+  section.gray { background-color: rgba(242,242,242,1); }
+  section.light { background-color: rgba(255,255,255,1); }
+
+  section .wrap {
+    display: table-cell;
+    vertical-align: middle;
+    width: 100%;
+    max-width: 1280px;
+    padding: 48px 48px 40px;
+  }
+  section.text .wrap { padding: 24px 48px 24px; }
+
+  @media only screen and (max-width: 767px) {
+    section .wrap { padding-left: 24px; padding-right: 24px; }
+    section.text .wrap { padding-left: 24px; padding-right: 24px; }
+  }
+
+  .content { max-width: 1280px; margin: 0 auto; }
+
+  section.dark p  { color: rgba(255,255,255,1); }
+  section.dark a  { color: rgba(255,255,255,1); }
+  section.gray p  { color: rgba(33,33,33,1); }
+  section.gray a  { color: rgba(0,101,128,1); }
+  section.light p { color: rgba(33,33,33,1); }
+  section.light a { color: rgba(0,101,128,1); }
+
+  .content p {
+    margin: 12px 0 0;
+    font-size: 11pt;
+    font-weight: 400;
+    line-height: 1.6667;
+  }
+  .content p.divider { word-break: break-all; }
+
+  .content img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .content a.telegram {
+    color: inherit;
+    text-decoration: none;
+  }
+  .content a.telegram span { text-decoration: underline; }
+
+  /* ============ SKIP LINKS (screen reader) ============ */
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: #fff;
+    color: #212121;
+    padding: 8px 16px;
+    z-index: 500;
+    font-size: 14px;
+  }
+  .skip:focus { left: 0; }
+
+  /* ============ FLOATING JOIN TELEGRAM ============ */
+  .tg-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 50px;
+    background-color: #229ed9;
+    color: #fff;
+    font-family: Lato, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    transition: transform .2s, box-shadow .2s, background-color .2s;
+  }
+  .tg-fab:hover {
+    background-color: #1e8bc4;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  .tg-fab svg { fill: #fff; flex-shrink: 0; }
+  @media only screen and (max-width: 479px) {
+    .tg-fab { padding: 12px 16px; font-size: 14px; right: 12px; bottom: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ==================== HEADER ==================== -->
+<header class="app-bar" id="header">
+  <a class="brand" href="index.html">
+    <img src="icon.png" alt="Site home">
+    <span class="name">PIP CIRCLE</span>
+  </a>
+  <div class="actions">
+    <div class="search-box">
+      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input type="text" id="searchInput" placeholder="Search this site" aria-label="Search this site">
+      <button class="clear" id="searchClear" aria-label="Clear search">&#10005;</button>
+    </div>
+    <button class="icon-btn" id="menuBtn" aria-label="Site actions">
+      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer">
+  <div class="drawer-head">
+    <img src="icon.png" alt="">
+    <span class="name">PIP CIRCLE</span>
+  </div>
+  <div class="drawer-search">
+    <svg width="20" height="20" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+    <input type="text" id="drawerSearchInput" placeholder="Search this site">
+  </div>
+  <div class="drawer-section">
+    <h3>Embedded Files</h3>
+    <a class="drawer-item" href="index.html">
+      <svg width="20" height="20" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      Home
+    </a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1" style="outline:none;">
+
+  <!-- ==================== HERO BANNER ==================== -->
+  <section class="hero"></section>
+
+  <!-- ==================== DAY 1 ==================== -->
+  <section class="dark text" data-section="Day 1">
+    <div class="wrap">
+      <div class="content">
+        <p># DAY 1 &ndash; INTRODUCTION TO XAUUSD &amp; TREND IDENTIFICATION</p>
+        <p>## Welcome</p>
+        <p>Welcome to the XAUUSD Smart Money Concepts Course.</p>
+        <p>In this course, you'll learn how to identify trends, understand price movement, and improve your trading decisions step by step.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## What Is XAUUSD?</p>
+        <p>XAUUSD is the symbol for Gold against the US Dollar.</p>
+        <p>&bull; XAU = Gold</p>
+        <p>&bull; USD = United States Dollar</p>
+        <p>When you BUY XAUUSD, you expect the price of Gold to rise.</p>
+        <p>When you SELL XAUUSD, you expect the price of Gold to fall.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## The Three Market Conditions</p>
+        <p>### &#128200; Uptrend</p>
+        <p>&bull; Higher Highs (HH)</p>
+        <p>&bull; Higher Lows (HL)</p>
+        <p>&#9989; Look for BUY opportunities.</p>
+        <p>---</p>
+        <p>### &#128201; Downtrend</p>
+        <p>&bull; Lower Highs (LH)</p>
+        <p>&bull; Lower Lows (LL)</p>
+        <p>&#9989; Look for SELL opportunities.</p>
+        <p>---</p>
+        <p>### &#8644;&#65039; Range Market</p>
+        <p>Price moves between support and resistance.</p>
+        <p>&#9989; Wait for a breakout before trading.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## Golden Rule</p>
+        <p>&#10004; Trade with the trend.</p>
+        <p>&#10004; Avoid chasing price.</p>
+        <p>&#10004; Always use a Stop Loss.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## Homework</p>
+        <p>1. Open the H1 XAUUSD chart.</p>
+        <p>2. Identify whether the market is:</p>
+        <p>&bull; Uptrend</p>
+        <p>&bull; Downtrend</p>
+        <p>&bull; Range</p>
+        <p>3. Mark the trend on your chart.</p>
+        <p>&#128218; Next Lesson: Day 2 &ndash; Market Structure (HH, HL, LH &amp; LL)</p>
+      </div>
+    </div>
+  </section>
+  <section class="dark" data-section="Day 1 image">
+    <div class="wrap">
+      <div class="content">
+        <img src="day 1.png" alt="Day 1 chart">
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 2 ==================== -->
+  <section class="gray text" data-section="Day 2">
+    <div class="wrap">
+      <div class="content">
+        <p># DAY 2 &ndash; MARKET STRUCTURE STRATEGY</p>
+        <p>## Strategy Rules</p>
+        <p>&#9989; Step 1:</p>
+        <p>Open the H1 chart and identify the market direction.</p>
+        <p>&#128200; Uptrend:</p>
+        <p>HH &rarr; HL &rarr; HH &rarr; HL</p>
+        <p>&#128201; Downtrend:</p>
+        <p>LH &rarr; LL &rarr; LH &rarr; LL</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## BUY Strategy</p>
+        <p>&bull; Market must be making Higher Highs (HH) and Higher Lows (HL).</p>
+        <p>&bull; Wait for price to retrace to a Higher Low.</p>
+        <p>&bull; Enter only after bullish confirmation.</p>
+        <p>&bull; Place Stop Loss below the Higher Low.</p>
+        <p>&bull; Target the next Higher High.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## SELL Strategy</p>
+        <p>&bull; Market must be making Lower Highs (LH) and Lower Lows (LL).</p>
+        <p>&bull; Wait for price to retrace to a Lower High.</p>
+        <p>&bull; Enter only after bearish confirmation.</p>
+        <p>&bull; Place Stop Loss above the Lower High.</p>
+        <p>&bull; Target the next Lower Low.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## Rules</p>
+        <p>&#10004; Trade with the trend only.</p>
+        <p>&#10004; Wait for pullbacks.</p>
+        <p>&#10004; Never chase price.</p>
+        <p>&#10004; Always use a Stop Loss.</p>
+        <p>&#10004; Risk only 1&ndash;2% per trade.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## Strategy Summary</p>
+        <p>&#128200; BUY:</p>
+        <p>HH &rarr; HL &rarr; Buy &rarr; TP at next HH</p>
+        <p>&#128201; SELL:</p>
+        <p>LH &rarr; LL &rarr; Sell &rarr; TP at next LL</p>
+        <p>&#128218; Next Strategy: Day 3 &ndash; Break of Structure (BOS) &amp; Change of Character (CHoCH)</p>
+      </div>
+    </div>
+  </section>
+  <section class="gray" data-section="Day 2 image">
+    <div class="wrap">
+      <div class="content">
+        <img src="day 2.jpeg" alt="Day 2 chart">
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 3 ==================== -->
+  <section class="light text" data-section="Day 3">
+    <div class="wrap">
+      <div class="content">
+        <p># DAY 3 &ndash; FAIR VALUE GAP (FVG) STRATEGY</p>
+        <p>## Strategy Rules</p>
+        <p>&#9989; Step 1:</p>
+        <p>Identify a strong bullish or bearish impulse move.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## BUY Strategy</p>
+        <p>&bull; Wait for a strong bullish impulse.</p>
+        <p>&bull; Mark the Fair Value Gap (FVG).</p>
+        <p>&bull; Wait for price to retrace into the FVG.</p>
+        <p>&bull; Enter after bullish confirmation.</p>
+        <p>&bull; Place Stop Loss below the FVG.</p>
+        <p>&bull; Target the previous High or the next liquidity area.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## SELL Strategy</p>
+        <p>&bull; Wait for a strong bearish impulse.</p>
+        <p>&bull; Mark the Fair Value Gap (FVG).</p>
+        <p>&bull; Wait for price to retrace into the FVG.</p>
+        <p>&bull; Enter after bearish confirmation.</p>
+        <p>&bull; Place Stop Loss above the FVG.</p>
+        <p>&bull; Target the previous Low or the next liquidity area.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## Rules</p>
+        <p>&#10004; Trade with the higher-timeframe trend.</p>
+        <p>&#10004; Wait for price to return to the FVG.</p>
+        <p>&#10004; Never enter without confirmation.</p>
+        <p>&#10004; Always use a Stop Loss.</p>
+        <p>&#10004; Risk only 1&ndash;2% per trade.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## Strategy Summary</p>
+        <p>&#128200; BUY:</p>
+        <p>Strong Bullish Move &rarr; FVG &rarr; Retracement &rarr; Buy Confirmation &rarr; Target Liquidity</p>
+        <p>&#128201; SELL:</p>
+        <p>Strong Bearish Move &rarr; FVG &rarr; Retracement &rarr; Sell Confirmation &rarr; Target Liquidity</p>
+        <p>&#128218; Next Strategy: Day 4 &ndash; Order Block Strategy</p>
+      </div>
+    </div>
+  </section>
+  <section class="light" data-section="Day 3 image">
+    <div class="wrap">
+      <div class="content">
+        <img src="day 3.jpeg" alt="Day 3 chart">
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 4 ==================== -->
+  <section class="dark text" data-section="Day 4">
+    <div class="wrap">
+      <div class="content">
+        <p># DAY 4 &ndash; ORDER BLOCK STRATEGY</p>
+        <p>## Strategy Rules</p>
+        <p>&#9989; Step 1:</p>
+        <p>Identify a strong bullish or bearish impulse move that breaks market structure.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## BUY Strategy</p>
+        <p>&bull; Identify the last bearish candle before the bullish impulse.</p>
+        <p>&bull; Mark it as the Bullish Order Block.</p>
+        <p>&bull; Wait for price to retrace into the Order Block.</p>
+        <p>&bull; Enter after bullish confirmation (BOS or CHoCH).</p>
+        <p>&bull; Place Stop Loss below the Order Block.</p>
+        <p>&bull; Target the previous High or the next liquidity area.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## SELL Strategy</p>
+        <p>&bull; Identify the last bullish candle before the bearish impulse.</p>
+        <p>&bull; Mark it as the Bearish Order Block.</p>
+        <p>&bull; Wait for price to retrace into the Order Block.</p>
+        <p>&bull; Enter after bearish confirmation (BOS or CHoCH).</p>
+        <p>&bull; Place Stop Loss above the Order Block.</p>
+        <p>&bull; Target the previous Low or the next liquidity area.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## Rules</p>
+        <p>&#10004; Trade with the higher-timeframe trend.</p>
+        <p>&#10004; Wait for price to return to the Order Block.</p>
+        <p>&#10004; Enter only after confirmation.</p>
+        <p>&#10004; Always use a Stop Loss.</p>
+        <p>&#10004; Risk only 1&ndash;2% per trade.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## Strategy Summary</p>
+        <p>&#128200; BUY:</p>
+        <p>Bullish Impulse &rarr; Bullish Order Block &rarr; Retracement &rarr; Buy Confirmation &rarr; Target Liquidity</p>
+        <p>&#128201; SELL:</p>
+        <p>Bearish Impulse &rarr; Bearish Order Block &rarr; Retracement &rarr; Sell Confirmation &rarr; Target Liquidity</p>
+        <p>&#128218; Next Strategy: Day 5 &ndash; New York Open Reversal Strategy</p>
+      </div>
+    </div>
+  </section>
+  <section class="dark" data-section="Day 4 image">
+    <div class="wrap">
+      <div class="content">
+        <img src="day 4.png" alt="Day 4 chart">
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 5 ==================== -->
+  <section class="gray text" data-section="Day 5">
+    <div class="wrap">
+      <div class="content">
+        <p># DAY 5 &ndash; NEW YORK OPEN REVERSAL STRATEGY</p>
+        <p>## Strategy Rules</p>
+        <p>&#9989; Step 1:</p>
+        <p>Before the New York session opens, mark the London Session High and Low.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## BUY Strategy</p>
+        <p>&bull; Wait for price to sweep the London Low.</p>
+        <p>&bull; Wait for a Bullish BOS or CHoCH.</p>
+        <p>&bull; Enter after bullish confirmation.</p>
+        <p>&bull; Place Stop Loss below the sweep low.</p>
+        <p>&bull; Target the London High or the next liquidity area.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## SELL Strategy</p>
+        <p>&bull; Wait for price to sweep the London High.</p>
+        <p>&bull; Wait for a Bearish BOS or CHoCH.</p>
+        <p>&bull; Enter after bearish confirmation.</p>
+        <p>&bull; Place Stop Loss above the sweep high.</p>
+        <p>&bull; Target the London Low or the next liquidity area.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## Rules</p>
+        <p>&#10004; Never trade the first move after New York opens.</p>
+        <p>&#10004; Wait for the liquidity sweep.</p>
+        <p>&#10004; Enter only after BOS or CHoCH confirmation.</p>
+        <p>&#10004; Always use a Stop Loss.</p>
+        <p>&#10004; Risk only 1&ndash;2% per trade.</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>## Strategy Summary</p>
+        <p>&#128200; BUY:</p>
+        <p>London Low Sweep &rarr; Bullish BOS/CHoCH &rarr; Buy &rarr; Target London High</p>
+        <p>&#128201; SELL:</p>
+        <p>London High Sweep &rarr; Bearish BOS/CHoCH &rarr; Sell &rarr; Target London Low</p>
+        <p class="divider">━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>&#127891; Course Complete!</p>
+        <p>You have learned five high-probability Smart Money Concepts strategies:</p>
+        <p>&#9989; Day 1 &ndash; Trend Identification</p>
+        <p>&#9989; Day 2 &ndash; Market Structure Strategy</p>
+        <p>&#9989; Day 3 &ndash; Fair Value Gap (FVG) Strategy</p>
+        <p>&#9989; Day 4 &ndash; Order Block Strategy</p>
+        <p>&#9989; Day 5 &ndash; New York Open Reversal Strategy</p>
+        <p>Remember: The goal is not to take every trade, but to wait patiently for high-quality setups that align with your strategy and risk management plan.</p>
+      </div>
+    </div>
+  </section>
+  <section class="gray" data-section="Day 5 image">
+    <div class="wrap">
+      <div class="content">
+        <img src="day 5.jpeg" alt="Course complete">
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== JOIN COMMUNITY ==================== -->
+  <section class="light text" data-section="Community">
+    <div class="wrap">
+      <div class="content">
+        <p>&#128640; JOIN OUR FREE XAUUSD TRADING COMMUNITY!</p>
+        <p>Are you ready to improve your trading skills?</p>
+        <p>Inside our Telegram channel you'll get:</p>
+        <p>&#128200; Daily FREE XAUUSD Signals</p>
+        <p>&#128218; Smart Money Concepts (SMC) Lessons</p>
+        <p>&#127919; High-Probability Trading Strategies</p>
+        <p>&#128202; Market Analysis &amp; Trade Setups</p>
+        <p>&#128737;&#65039; Risk Management Tips</p>
+        <p>&#129504; Trading Psychology &amp; Discipline</p>
+        <p>Whether you're just starting or looking to sharpen your strategy, you'll find practical educational content and daily market insights.</p>
+        <p>&#128279; Join Here:</p>
+        <p><a class="telegram" href="https://t.me/+pl4v0x0LlaphZDNk" target="_blank"><span>https://t.me/+pl4v0x0LlaphZDNk</span></a></p>
+        <p>&#128175; Learn. Practice. Improve. Trade with Confidence.</p>
+        <p>See you inside! &#128640;&#128200;</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<a class="tg-fab" href="https://t.me/+pl4v0x0LlaphZDNk" target="_blank" rel="noopener" aria-label="Join our Telegram channel">
+  <svg width="24" height="24" viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.15-3.06-2 1.93c-.23.23-.42.42-.81.42z"/></svg>
+  Join Telegram
+</a>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- Drawer ----------
+  var scrim = document.getElementById('scrim');
+  var drawer = document.getElementById('drawer');
+  var menuBtn = document.getElementById('menuBtn');
+
+  function openDrawer() {
+    drawer.classList.add('open');
+    scrim.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    scrim.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  menuBtn.addEventListener('click', openDrawer);
+  scrim.addEventListener('click', closeDrawer);
+
+  // ---------- Search ----------
+  var headerSearch = document.getElementById('searchInput');
+  var drawerSearch = document.getElementById('drawerSearchInput');
+  var clearBtn = document.getElementById('searchClear');
+  var textSections = Array.prototype.slice.call(document.querySelectorAll('section[data-section]'));
+
+  function doSearch(q) {
+    q = q.trim().toLowerCase();
+    textSections.forEach(function (sec) {
+      if (q === '') {
+        sec.style.display = '';
+        return;
+      }
+      var text = sec.textContent.toLowerCase();
+      sec.style.display = text.indexOf(q) !== -1 ? '' : 'none';
+    });
+    clearBtn.classList.toggle('visible', q !== '');
+    if (q !== '') closeDrawer();
+  }
+
+  headerSearch.addEventListener('input', function (e) { doSearch(e.target.value); });
+  drawerSearch.addEventListener('input', function (e) { doSearch(e.target.value); });
+  headerSearch.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') e.preventDefault();
+  });
+  clearBtn.addEventListener('click', function () {
+    headerSearch.value = '';
+    drawerSearch.value = '';
+    doSearch('');
+    headerSearch.focus();
+  });
+
+  // Sync both search inputs
+  headerSearch.addEventListener('input', function () { drawerSearch.value = headerSearch.value; });
+  drawerSearch.addEventListener('input', function () { headerSearch.value = drawerSearch.value; });
+})();
+</script>
+</body>
+</html>
